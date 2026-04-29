@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | PeerScript</title>
+    <script>
+        if (performance.navigation.type === 1) {
+            window.location.href = 'index.html';
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+    <div class="login-side-image">
+        <div style="margin-bottom: auto;">
+            <a href="index.html" style="font-size: 1.5rem; font-weight: 800; color: white; text-decoration: none;">LPU
+                <span style="color: var(--lg-accent);">PeerScript</span></a>
+        </div>
+        <div style="margin-bottom: 60px;">
+            <h2 style="font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px;">Welcome back to the
+                <span style="color: var(--lg-accent);">Review Hub.</span>
+            </h2>
+            <p style="color: #94a3b8; font-size: 1.1rem; max-width: 400px;">Access your essays, feedback sessions, and
+                peer groups in one professional workspace.</p>
+        </div>
+        <div style="display: flex; gap: 20px;">
+            <div
+                style="padding: 15px; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                <div style="font-weight: 700; font-size: 1.2rem;">24/7</div>
+                <div style="font-size: 0.8rem; color: #64748b;">Support</div>
+            </div>
+            <div
+                style="padding: 15px; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                <div style="font-weight: 700; font-size: 1.2rem;">SSL</div>
+                <div style="font-size: 0.8rem; color: #64748b;">Secured</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-form-side">
+        <div style="max-width: 400px; width: 100%; margin: 0 auto;">
+            <h3 style="font-size: 2rem; font-weight: 800; margin-bottom: 10px; color: #0f172a;">Sign In</h3>
+            <p style="color: #64748b; margin-bottom: 40px;">Enter your credentials to continue your academic journey.
+            </p>
+
+            <form id="loginForm">
+                <div style="margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; color: #475569;">Email Address
+                </div>
+                <input type="email" id="email" class="input-field" placeholder="name@university.edu" required>
+
+                <div style="margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; color: #475569;">Password</div>
+                <input type="password" id="password" class="input-field" placeholder="••••••••" required>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <label
+                        style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #64748b; cursor: pointer;">
+                        <input type="checkbox" style="width: 16px; height: 16px;"> Remember me
+                    </label>
+                    <a href="#"
+                        style="color: var(--lg-accent); font-size: 0.85rem; text-decoration: none; font-weight: 600;">Forgot
+                        password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary-db"
+                    style="width: 100%; padding: 16px; font-size: 1rem; border: none; cursor: pointer;">Login to
+                    Workspace</button>
+            </form>
+
+            <div style="text-align: center; margin: 30px 0; color: #cbd5e1; font-size: 0.85rem; position: relative;">
+                <span style="background: white; padding: 0 15px; position: relative; z-index: 1;">OR</span>
+                <hr style="position: absolute; top: 50%; width: 100%; border: none; border-top: 1px solid #f1f5f9;">
+            </div>
+
+            <button id="demoLogin"
+                style="width: 100%; padding: 14px; border-radius: 12px; border: 1.5px dashed #cbd5e1; background: #f8fafc; color: #64748b; font-weight: 600; cursor: pointer; transition: var(--transition);">
+                Quick Access: Demo Account
+            </button>
+
+            <p style="text-align: center; margin-top: 40px; font-size: 0.9rem; color: #64748b;">
+                New to PeerScript? <a href="#"
+                    style="color: var(--lg-accent); text-decoration: none; font-weight: 700;">Create an account</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('demoLogin').addEventListener('click', () => {
+            document.getElementById('email').value = 'demo@peerscript.edu';
+            document.getElementById('password').value = 'academic123';
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+
+</html>

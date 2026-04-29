@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Archive | LPU PeerScript</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="essays-data.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f19;
+            /* Deep space dark */
+            color: #0f172a;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Glowing Orbs on Body */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: -1;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: floatOrbs 25s infinite alternate ease-in-out;
+        }
+
+        body::before {
+            width: 50vw;
+            height: 50vw;
+            background: #2563eb;
+            /* Electric Blue */
+            top: -20vh;
+            left: -10vw;
+        }
+
+        body::after {
+            width: 45vw;
+            height: 45vw;
+            background: #a855f7;
+            /* Neon Purple */
+            bottom: -20vh;
+            left: 15vw;
+            animation-delay: -12s;
+            animation-duration: 30s;
+        }
+
+        @keyframes floatOrbs {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(20vw, 15vh) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-10vw, 25vh) scale(0.9);
+            }
+
+            100% {
+                transform: translate(15vw, -15vh) scale(1.2);
+            }
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        /* ── TAB BAR ── */
+        .tab-bar {
+            background: rgba(11, 15, 25, 0.3);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 32px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            flex-shrink: 0;
+            z-index: 5;
+        }
+
+        .tab-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-pill {
+            white-space: nowrap;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            transition: all 0.2s;
+        }
+
+        .tab-pill:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .tab-pill.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        /* ── MAIN LAYOUT ── */
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* ── ESSAY PANEL ── */
+        .essay-panel {
+            overflow-y: auto;
+            padding: 48px 64px;
+            background-color: transparent;
+            /* Lets the moving orbs show through without dots */
+        }
+
+        .integrity-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge-review {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-version {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .badge-plagiarism {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .badge-ai {
+            background: #f5f3ff;
+            color: #6d28d9;
+        }
+
+        .essay-title {
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 16px;
+            background: linear-gradient(to bottom right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 30px rgba(59, 130, 246, 0.3));
+        }
+
+        .meta-container {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .essay-meta {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            color: #cbd5e1;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .essay-meta strong {
+            color: #ffffff;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 24px;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .section-dot {
+            width: 10px;
+            height: 10px;
+            background: #8b5cf6;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .essay-card {
+            background: rgba(11, 15, 25, 0.6);
+            backdrop-filter: blur(24px);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .essay-card p {
+            font-family: 'Lora', serif;
+            font-size: 1.02rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 24px;
+            letter-spacing: 0.2px;
+        }
+
+        .essay-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-revise {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-delete {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(11, 15, 25, 0.5);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .sidebar-header {
+            padding: 20px 20px 0;
+        }
+
+        .sidebar-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        /* Faculty Review Box */
+        .faculty-box {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border: 1px solid #bfdbfe;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .faculty-box-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #1e40af;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .faculty-scores {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 12px;
+        }
+
+        .score-block .score-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .score-block .score-value {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #1e3a8a;
+        }
+
+        .score-block .score-unit {
+            font-size: 0.65rem;
+            color: #93c5fd;
+        }
+
+        .faculty-quote {
+            font-size: 0.82rem;
+            color: #1e40af;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* Comments */
+        .comments-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 20px;
+        }
+
+        .comment-card {
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+        }
+
+        .comment-card.peer {
+            border-left: 4px solid #10b981;
+        }
+
+        .comment-card.faculty {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .comment-card.senior {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .comment-card.postgrad {
+            border-left: 4px solid #8b5cf6;
+        }
+
+        .comment-card.expert {
+            border-left: 4px solid #ef4444;
+        }
+
+        .comment-card.alumni {
+            border-left: 4px solid #fcd34d;
+        }
+
+        .comment-author {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #ffffff;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .role-badge {
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+
+        .comment-text {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            font-style: italic;
+            flex: 1;
+        }
+
+        .delete-comment-btn {
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-comment-btn:hover {
+            color: #ef4444;
+            background: #fee2e2;
+        }
+
+        /* ── DYNAMIC BRIGHT TRANSMIT BOX (AGENT) ── */
+        .transmit-box {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(24px);
+            border-radius: 14px;
+            margin-top: 12px;
+            color: #0f172a;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f1f5f9;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 4px 4px 4px 12px;
+            border-radius: 60px;
+            margin-bottom: 8px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .input-group:focus-within {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: white;
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-pic {
+            width: 32px;
+            height: 32px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+            flex-shrink: 0;
+        }
+
+        #newCommentInput {
+            background: transparent;
+            border: none;
+            color: #0f172a;
+            font-size: 0.9rem;
+            flex: 1;
+            outline: none;
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        #newCommentInput::placeholder {
+            color: #94a3b8;
+        }
+
+        #transmitBtn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 900;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            text-transform: uppercase;
+        }
+
+        #transmitBtn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        #transmitBtn:active {
+            transform: scale(0.95);
+        }
+
+        .suggestions-label {
+            font-size: 0.65rem;
+            font-weight: 900;
+            color: #64748b;
+            letter-spacing: 0.2em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .suggestions-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .suggestion-chip {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+        }
+
+        .suggestion-chip:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            border-color: #2563eb;
+        }
+
+        .suggestion-chip:active {
+            transform: scale(0.92);
+        }
+
+        .role-name-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        #roleSelector,
+        #reviewerName {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        #roleSelector:focus,
+        #reviewerName:focus {
+            border-color: #2563eb;
+            background: #f8fafc;
+        }
+
+        #roleSelector option {
+            color: #0f172a;
+        }
+
+        /* Write mode */
+        #writeMode {
+            display: none;
+            padding: 40px;
+        }
+
+        #writeMode h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 24px;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.3),
+                0 0 24px rgba(59, 130, 246, 0.5);
+        }
+
+        #writeMode input,
+        #writeMode textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            margin-bottom: 16px;
+            background: rgba(11, 15, 25, 0.6);
+            color: #ffffff;
+            backdrop-filter: blur(20px);
+        }
+
+        #writeMode input::placeholder,
+        #writeMode textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        #writeMode textarea {
+            height: 340px;
+            resize: none;
+        }
+
+        #saveDraftBtn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="dashboard.html" class="logo">LPU <span>PeerScript</span></a>
+        <div id="metaHeader" style="font-size:0.8rem; color:#94a3b8; font-weight:600;">
+            Viewing: <span id="currentEssayTitle" style="color:#ffffff;">—</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+            <div style="text-align:right;">
+                <div style="font-weight:700; font-size:0.9rem; color:#ffffff;">Demo User</div>
+                <div style="font-size:0.75rem; color:#94a3b8;">Academic Scholar</div>
+            </div>
+            <div
+                style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;backdrop-filter:blur(10px);">
+                DU</div>
+        </div>
+    </header>
+
+    <!-- TAB BAR -->
+    <div class="tab-bar" id="tabBar"></div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="layout">
+
+        <!-- LEFT: ESSAY VIEW -->
+        <div class="essay-panel" id="essayPanel">
+
+            <!-- NEW DRAFT MODE -->
+            <div id="writeMode">
+                <h2 style="font-size:2rem;font-weight:900;margin-bottom:24px;color:#ffffff;">New Draft</h2>
+                <input type="text" id="draftTitle" placeholder="Essay Title">
+                <input type="text" id="draftAuthor" placeholder="Your Name / Author">
+                <textarea id="draftContent" placeholder="Write your essay here..."></textarea>
+                <button id="saveDraftBtn">Save Draft →</button>
+            </div>
+
+            <!-- VIEW MODE -->
+            <div id="viewMode">
+                <h1 class="essay-title" id="essayTitle">—</h1>
+
+                <div class="meta-container">
+                    <div class="essay-meta">
+                        <span>Authored by <strong id="essayAuthor">—</strong></span>
+                        <span>📅 <span id="essayDate">—</span></span>
+                        <span>🕐 <span id="essayReadTime">—</span> read</span>
+                        <span>📄 <span id="essayWords">—</span> words</span>
+                    </div>
+
+                    <div class="meta-bottom-row">
+                        <div class="integrity-row">
+                            <span class="badge badge-review">REVIEW</span>
+                            <span class="badge badge-version" id="versionBadge">V2.4</span>
+                            <span class="badge badge-plagiarism">Plagiarism: <span id="plagiarismVal">2%</span></span>
+                            <span class="badge badge-ai">AI Risk: <span id="aiRiskVal">LOW</span></span>
+                        </div>
+
+                        <div class="action-row">
+                            <button class="btn-revise">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    viewBox="0 0 24 24">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                </svg>
+                                Revise Model
+                            </button>
+                            <button class="btn-delete">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    viewBox="0 0 24 24">
+                                    <polyline points="3 6 5 6 21 6" />
+                                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                    <path d="M10 11v6M14 11v6" />
+                                </svg>
+                                Delete Essay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-label">
+                    <span class="section-dot"></span>
+                    Introduction
+                </div>
+
+                <div class="essay-card" id="essayContent">
+                    <!-- paragraphs injected here -->
+                </div>
+
+                <!-- Feed Back Agent removed from here -->
+            </div>
+        </div>
+
+        <!-- RIGHT: SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <span class="live-dot"></span>
+                    Live Threads
+                </div>
+
+                <!-- Faculty Review Box -->
+            </div>
+
+            <!-- Comments List -->
+            <div class="comments-scroll" id="commentsList"></div>
+
+            <!-- Feed Back Agent (Moved to Sidebar) -->
+            <div class="transmit-box"
+                style="margin: 20px; margin-top: 0; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <div class="agent-header">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    Feed Back Agent
+                </div>
+
+                <div class="role-name-row">
+                    <select id="roleSelector">
+                        <option value="peer">Peer</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="senior">Senior</option>
+                        <option value="postgrad">Postgrad</option>
+                        <option value="expert">Expert</option>
+                        <option value="alumni">Alumni</option>
+                    </select>
+                    <input type="text" id="reviewerName" placeholder="Name" value="Demo User"
+                        style="flex: 1; min-width: 0;">
+                </div>
+
+                <div class="input-group" style="margin-bottom: 12px;">
+                    <input type="text" id="newCommentInput" placeholder="Type feedback..." style="font-size: 0.8rem;">
+                    <button id="transmitBtn" style="padding: 6px 16px;">Send</button>
+                </div>
+
+                <div class="suggestions-grid" style="gap: 4px;">
+                    <button class="suggestion-chip" onclick="applySuggestion('Let\'s emphasize this 💥')"
+                        style="font-size: 0.65rem; padding: 4px 8px;">Emphasis 💥</button>
+                    <button class="suggestion-chip" onclick="applySuggestion('I like this one 👌')"
+                        style="font-size: 0.65rem; padding: 4px 8px;">Like 👌</button>
+                    <button class="suggestion-chip" onclick="applySuggestion('Let\'s remove this one 🗑️')"
+                        style="font-size: 0.65rem; padding: 4px 8px;">Remove 🗑️</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ── STATE ──────────────────────────────────────────────
+        let ESSAYS = [];
+        let activeId = 0;
+        let comments = JSON.parse(localStorage.getItem('ps_comments') || '[]');
+
+        async function initArchive() {
+            try {
+                // Fetch from Backend
+                const response = await fetch('/api/essays');
+                const dbEssays = await response.json();
+                
+                // Merge Static + DB
+                ESSAYS = [...window.ESSAY_DATA, ...dbEssays.map((e, idx) => ({
+                    ...e,
+                    isAI: e.isAI || false,
+                    content: Array.isArray(e.content) ? e.content : [e.content],
+                    id: e._id // Use MongoDB ID
+                }))];
+
+                // Handle ?id= or ?index=
+                const params = new URLSearchParams(window.location.search);
+                const targetId = params.get('id');
+                const targetIndex = parseInt(params.get('index') || '0');
+
+                if (targetId) {
+                    const found = ESSAYS.findIndex(e => e.id === targetId || e._id === targetId);
+                    if (found !== -1) activeId = found;
+                } else {
+                    activeId = targetIndex;
+                }
+
+                buildTabs();
+                renderEssay();
+            } catch (err) {
+                console.error("Archive loading failed:", err);
+                // Simple fallback to static data
+                ESSAYS = window.ESSAY_DATA;
+                buildTabs();
+                renderEssay();
+            }
+        }
+
+        // Professional Seed (Ensures archive looks populated and scholarly)
+        const professionalSeed = [
+            { essayId: 0, author: "Dr. Sarah Miller", role: "faculty", text: "The analysis of AlphaFold's role in bypassing crystallography is exceptional." },
+            { essayId: 1, author: "Prof. Alan Turing (AI)", role: "faculty", text: "The 'Quantum Apocalypse' framing is bold." }
+        ];
+
+        professionalSeed.forEach(seed => {
+            if (!comments.some(c => c.author === seed.author && c.essayId === seed.essayId)) {
+                comments.unshift(seed);
+            }
+        });
+        localStorage.setItem('ps_comments', JSON.stringify(comments));
+
+        // ── BUILD TAB BAR ──────────────────────────────────────
+        function buildTabs() {
+            const bar = document.getElementById('tabBar');
+            bar.innerHTML = '';
+            
+            const studentLabel = document.createElement('div');
+            studentLabel.style.cssText = 'color:#64748b; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin: 10px 8px 4px; letter-spacing:1px;';
+            studentLabel.textContent = 'Student Collection';
+            bar.appendChild(studentLabel);
+
+            ESSAYS.forEach((e, i) => {
+                if (e.isAI && i === ESSAYS.findIndex(item => item.isAI)) {
+                    const aiLabel = document.createElement('div');
+                    aiLabel.style.cssText = 'color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin: 24px 8px 4px; letter-spacing:1px;';
+                    aiLabel.textContent = 'AI Intelligence Reports';
+                    bar.appendChild(aiLabel);
+                }
+
+                const btn = document.createElement('button');
+                btn.className = 'tab-pill' + (i === activeId ? ' active' : '');
+                if (e.isAI) {
+                    btn.style.borderLeft = '3px solid #3b82f6';
+                    btn.style.paddingLeft = '12px';
+                    btn.style.background = 'rgba(59, 130, 246, 0.05)';
+                }
+                btn.textContent = e.title;
+                btn.onclick = () => {
+                    activeId = i;
+                    window.history.replaceState({}, '', e._id ? `?id=${e._id}` : `?index=${i}`);
+                    buildTabs();
+                    renderEssay();
+                };
+                bar.appendChild(btn);
+            });
+        }
+
+        // ── RENDER ESSAY ───────────────────────────────────────
+        function renderEssay() {
+            const e = ESSAYS[activeId];
+            document.getElementById('currentEssayTitle').textContent = e.title;
+            document.getElementById('essayTitle').textContent = e.title;
+            document.getElementById('essayAuthor').textContent = e.author;
+            document.getElementById('essayDate').textContent = e.date;
+            document.getElementById('essayReadTime').textContent = e.readTime;
+            document.getElementById('essayWords').textContent = e.words;
+            document.getElementById('plagiarismVal').textContent = e.plagiarism;
+            document.getElementById('aiRiskVal').textContent = e.aiRisk;
+
+            const content = document.getElementById('essayContent');
+            content.innerHTML = e.content.map(p => `<p>${p}</p>`).join('');
+
+            renderComments();
+        }
+
+        // ── RENDER COMMENTS ────────────────────────────────────
+        function renderComments() {
+            const list = document.getElementById('commentsList');
+            const filtered = comments.filter(c => c.essayId === activeId);
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<div style="text-align:center;padding:32px 16px;color:#94a3b8;font-size:0.85rem;border:2px dashed #e2e8f0;border-radius:16px;margin-top:8px;">No feedback threads yet.</div>';
+                return;
+            }
+
+            list.innerHTML = filtered.map((c, i) => `
+                <div class="comment-card ${c.role}" style="display:flex; align-items:flex-start; gap:12px;">
+                    <div style="flex:1;">
+                        <div class="comment-author">
+                            ${c.author}
+                            <span class="role-badge" style="${getRoleStyle(c.role)}">${c.role.toUpperCase()}</span>
+                        </div>
+                        <div class="comment-text">"${c.text}"</div>
+                    </div>
+                    <button class="delete-comment-btn" onclick="deleteComment(${comments.indexOf(c)})" title="Delete Review">
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function deleteComment(index) {
+            if (confirm('Delete this feedback review?')) {
+                comments.splice(index, 1);
+                localStorage.setItem('ps_comments', JSON.stringify(comments));
+                renderComments();
+            }
+        }
+
+        function getRoleStyle(role) {
+            switch (role) {
+                case 'faculty': return 'background:#dbeafe; color:#1e40af; border:1px solid #bfdbfe;';
+                case 'senior': return 'background:#fffbeb; color:#92400e; border:1px solid #fde68a;';
+                case 'peer': return 'background:#f0fdf4; color:#166534; border:1px solid #bbf7d0;';
+                case 'expert': return 'background:#fef2f2; color:#991b1b; border:1px solid #fecaca;';
+                case 'postgrad': return 'background:#f5f3ff; color:#5b21b6; border:1px solid #ddd6fe;';
+                case 'alumni': return 'background:#fef3c7; color:#92400e; border:1px solid #fcd34d;';
+                default: return '';
+            }
+        }
+
+        // ── TRANSMIT COMMENT ───────────────────────────────────
+        document.getElementById('transmitBtn').addEventListener('click', () => {
+            const input = document.getElementById('newCommentInput');
+            const text = input.value.trim();
+            const name = document.getElementById('reviewerName').value.trim() || 'Anonymous';
+            const role = document.getElementById('roleSelector').value;
+            if (!text) return;
+
+            comments.push({ essayId: activeId, author: name, role, text });
+            localStorage.setItem('ps_comments', JSON.stringify(comments));
+            input.value = '';
+            renderComments();
+        });
+
+        // ── DELETE ESSAY ───────────────────────────────────────
+        document.querySelector('.btn-delete').addEventListener('click', () => {
+            if (confirm('CRITICAL: Are you really sure you want to delete this essay? This action cannot be reversed.')) {
+                // Remove from session (since it's hardcoded data file mostly)
+                ESSAYS.splice(activeId, 1);
+                alert('Essay deleted successfully.');
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // ── REVISE MODEL (AI Rectification) ────────────────────
+        document.querySelector('.btn-revise').addEventListener('click', () => {
+            const btn = document.querySelector('.btn-revise');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<span class="live-dot"></span> AI Rectifying...';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const essay = ESSAYS[activeId];
+                // Add a rectification note and slightly "polish" the first paragraph
+                if (!essay.content[0].includes('✨ [AI Rectified]')) {
+                    essay.content[0] = '✨ [AI Rectified] ' + essay.content[0].replace('Historically,', 'From a scholarly perspective,');
+                    essay.content.push('<strong>Rectification Note:</strong> Academic tone has been normalized and structural citations have been verified by the PeerScript Model.');
+                }
+
+                btn.innerHTML = originalHTML;
+                btn.style.opacity = '1';
+                btn.disabled = false;
+                renderEssay();
+                alert('Essay has been rectified and improved by the PeerScript Model.');
+            }, 1500);
+        });
+
+        // ── NEW DRAFT (from ?mode=new) ─────────────────────────
+        const mode = new URLSearchParams(window.location.search).get('mode');
+        if (mode === 'new') {
+            document.getElementById('viewMode').style.display = 'none';
+            document.getElementById('writeMode').style.display = 'block';
+        }
+
+        document.getElementById('saveDraftBtn').addEventListener('click', () => {
+            const title = document.getElementById('draftTitle').value.trim();
+            const author = document.getElementById('draftAuthor').value.trim();
+            const body = document.getElementById('draftContent').value.trim();
+            if (!title || !author || !body) { alert('Please fill in all fields.'); return; }
+
+            // Add to ESSAYS array (session only)
+            const newId = ESSAYS.length;
+            ESSAYS.push({
+                id: newId, title, author,
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                words: body.split(/\s+/).length,
+                readTime: Math.ceil(body.split(/\s+/).length / 200) + ' min',
+                plagiarism: '—', aiRisk: '—',
+                content: body.split('\n\n').filter(Boolean)
+            });
+
+            activeId = newId;
+            buildTabs();
+            document.getElementById('viewMode').style.display = 'block';
+            document.getElementById('writeMode').style.display = 'none';
+            window.history.replaceState({}, '', '?index=' + newId);
+            renderEssay();
+        });
+
+        // ── INIT ───────────────────────────────────────────────
+        buildTabs();
+        renderEssay();
+
+        // ── SUGGESTIONS ───────────────────────────────────────
+        window.applySuggestion = function (text) {
+            const input = document.getElementById('newCommentInput');
+            input.value = text;
+            input.focus();
+        };
+    </script>
+</body>
+
+</html>

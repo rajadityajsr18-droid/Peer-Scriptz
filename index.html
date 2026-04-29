@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerScript | High-Performance Academic Review</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="landing-body">
+    <!-- Interactive Background Canvas -->
+    <canvas id="bg-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas>
+
+    <!-- Custom Cursor Follower -->
+    <div id="cursor-glow" style="position: fixed; width: 300px; height: 300px; background: radial-gradient(circle, rgba(0, 210, 255, 0.1) 0%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; opacity: 0;"></div>
+
+    <!-- Cinematic Loader -->
+    <div id="loader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #020617; display: flex; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.8s ease-out;">
+        <div style="text-align: center;">
+            <div style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 20px; letter-spacing: -2px;">PEER<span style="color: var(--l-primary);">SCRIPT</span></div>
+            <div style="width: 150px; height: 2px; background: rgba(255,255,255,0.1); margin: 0 auto; overflow: hidden;">
+                <div id="loader-bar" style="width: 0%; height: 100%; background: var(--l-primary); transition: width 1s ease-in-out;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress" style="position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(to right, var(--l-primary), var(--l-accent)); width: 0%; z-index: 2000; transition: width 0.1s;"></div>
+
+    <nav id="navbar"
+        style="position: fixed; width: 100%; padding: 25px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; transition: var(--transition);">
+        <div style="font-size: 1.5rem; font-weight: 800; letter-spacing: -1.5px; color: white;">
+            LPU <span
+                style="color: var(--l-primary); filter: drop-shadow(0 0 10px rgba(79, 70, 229, 0.5));">PeerScript</span>
+        </div>
+        <div style="display: flex; gap: 30px; align-items: center;">
+            <a href="login.html"
+                style="text-decoration: none; color: rgba(255,255,255,0.7); font-weight: 600; font-size: 0.95rem; transition: var(--transition);"
+                onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Login</a>
+            <a href="login.html" class="btn-primary-db"
+                style="padding: 12px 28px; border-radius: 14px; font-size: 0.9rem; letter-spacing: 0.5px;">Get
+                Started</a>
+        </div>
+    </nav>
+
+    <header class="hero-landing section-padding" style="perspective: 1000px; padding-top: 150px; background: #020617; position: relative;">
+        <!-- Animated Intro Contrast -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, rgba(0, 210, 255, 0.05) 0%, transparent 80%); z-index: 1;"></div>
+        
+        <div class="hero-content" style="position: relative; z-index: 2; transform-style: preserve-3d; transition: transform 0.1s ease-out;">
+            <div class="intro-badge" style="display: inline-block; padding: 8px 16px; background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.2); border-radius: 50px; color: var(--l-primary); font-size: 0.85rem; font-weight: 800; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 2px; opacity: 0; transform: translateY(20px);">
+                Intelligent Review Ecosystem
+            </div>
+            <h1 class="heading-l intro-title" style="max-width: 950px; margin-bottom: 30px; color: white; line-height: 1.05; opacity: 0; transform: translateY(30px);">
+                Redefining the <span style="background: linear-gradient(to right, #00d2ff, #3a7bd5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(0, 210, 255, 0.3);">Academic Standard</span> for Collaboration.
+            </h1>
+            <p class="intro-text" style="font-size: 1.35rem; color: rgba(255,255,255,0.6); max-width: 700px; margin: 0 auto 48px; line-height: 1.6; opacity: 0; transform: translateY(30px);">
+                The high-performance platform for researchers and scholars to deliver structured, contextual, and impactful feedback.
+            </p>
+            <div class="intro-btns" style="display: flex; gap: 20px; justify-content: center; opacity: 0; transform: translateY(30px);">
+                <a href="login.html" class="btn-primary-db" style="padding: 18px 44px; font-size: 1.1rem; border-radius: 16px;">Launch Workspace</a>
+                <a href="#" class="btn-primary-db" style="padding: 18px 30px; font-size: 1.1rem; border-radius: 16px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); box-shadow: none;">Documentation</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 class="reveal" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 15px;">Built for depth, not
+                just data.</h2>
+            <p class="reveal" style="color: #64748b;">Engineered to handle the complexity of academic review workflows.
+            </p>
+        </div>
+
+        <div class="bento-grid">
+            <div class="bento-item feature-1 reveal">
+                <div style="margin-bottom: 25px; color: var(--l-primary);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                </div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Smart Document Analysis</h3>
+                <p style="color: #94a3b8;">Automatic section extraction and contextual preparation for inline peer
+                    comments.</p>
+            </div>
+            <div class="bento-item reveal" style="background: rgba(99, 102, 241, 0.05);">
+                <div style="margin-bottom: 25px; color: var(--l-primary);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Secure Vault</h3>
+                <p style="color: #94a3b8;">Enterprise-grade security for sensitive research data.</p>
+            </div>
+            <div class="bento-item feature-3 reveal">
+                <div style="display: flex; gap: 40px; align-items: center;">
+                    <div style="flex: 1;">
+                        <div style="margin-bottom: 25px; color: var(--l-accent);">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Revision History</h3>
+                        <p style="color: #94a3b8;">Immutable version control tracking every change from draft to final
+                            submission.</p>
+                    </div>
+                    <div
+                        style="flex: 1; background: rgba(6, 182, 212, 0.1); padding: 30px; border-radius: 20px; text-align: center; border: 1px solid rgba(6, 182, 212, 0.1);">
+                        <span style="font-size: 3rem; font-weight: 800; color: var(--l-accent);">100%</span>
+                        <p style="color: var(--l-text-muted); font-size: 0.9rem;">Traceability</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

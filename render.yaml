@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: peerscript-ai-platform
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGODB_URI
+        sync: false # You will add your Atlas URI in the Render dashboard
+      - key: PORT
+        value: 10000

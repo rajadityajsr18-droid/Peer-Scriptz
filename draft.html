@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draft New Concept | PeerScript</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #e0e7ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .draft-card {
+            background: #ffffff;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 32px;
+            padding: 50px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .input-field {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 24px;
+            font-size: 1rem;
+            color: #1e293b;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .input-field:focus {
+            background: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .input-field::placeholder {
+            color: #94a3b8;
+        }
+
+        textarea.input-field {
+            min-height: 200px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+            margin-top: 40px;
+            align-items: center;
+        }
+
+        .btn-cancel {
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #475569;
+            background: transparent;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-cancel:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .btn-deploy {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(to right, #0ea5e9, #0284c7);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.2);
+            text-decoration: none;
+        }
+
+        .btn-deploy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(14, 165, 233, 0.3);
+            filter: brightness(1.05);
+        }
+
+        .btn-deploy svg {
+            width: 18px;
+            height: 18px;
+        }
+    </style>
+</head>
+
+<body class="draft-body">
+    <div class="draft-card">
+        <h1>Draft New Concept</h1>
+
+        <div class="form-group">
+            <label class="form-label">Title</label>
+            <input type="text" id="draftTitle" class="input-field" placeholder="E.g., Quantum Mechanics Review">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Content Blocks (Double Spacer)</label>
+            <textarea id="draftContent" class="input-field" placeholder="Write your draft here..."></textarea>
+        </div>
+
+        <div class="action-row">
+            <a href="dashboard.html" class="btn-cancel">Cancel</a>
+            <button id="deployBtn" class="btn-deploy">
+                Deploy Document
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('deployBtn').addEventListener('click', () => {
+            const title = document.getElementById('draftTitle').value;
+            const content = document.getElementById('draftContent').value;
+
+            if (!title || !content) {
+                alert('Please provide both a title and some content for your draft.');
+                return;
+            }
+
+            // Save to localStorage
+            const essays = JSON.parse(localStorage.getItem('essays') || '[]');
+            const newEssay = {
+                title: title,
+                author: "Demo User", // Default for now
+                content: content,
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            };
+
+            essays.push(newEssay);
+            localStorage.setItem('essays', JSON.stringify(essays));
+
+            // Redirect to dashboard or success view
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+
+</html>
